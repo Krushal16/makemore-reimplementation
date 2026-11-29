@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# NOTE: data/, weights/, results/, mlflow.db and mlruns/ are committed on purpose:
+# they are part of the submission (trained weights and MLflow experiment records).
