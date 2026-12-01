@@ -1,0 +1,76 @@
+{
+  "Bigram (counting)": {
+    "params": 729,
+    "train_loss": 2.454836845397949,
+    "dev_loss": 2.453263998031616,
+    "test_loss": 2.4583911895751953,
+    "samples": [
+      "careah",
+      "ami",
+      "hlelikimri",
+      "reety",
+      "skandene",
+      "rahnen",
+      "deliyrc",
+      "kaqui",
+      "nelenia",
+      "chaiivin",
+      "le",
+      "g",
+      "d",
+      "br",
+      "jori"
+    ]
+  },
+  "Bigram (neural net)": {
+    "params": 729,
+    "train_loss": 2.4653255939483643,
+    "dev_loss": 2.4634485244750977,
+    "test_loss": 2.469421863555908,
+    "samples": [
+      "careah",
+      "ami",
+      "hlelikimri",
+      "reety",
+      "salassae",
+      "rahnen",
+      "deliyrc",
+      "kaqui",
+      "nelenia",
+      "chaiivin",
+      "le",
+      "gph",
+      "bm",
+      "jori",
+      "qusan"
+    ]
+  },
+  "MLP (Part 2)": {
+    "params": 11897,
+    "train_loss": 2.2294676303863525,
+    "dev_loss": 2.2527287006378174,
+    "test_loss": 2.2525577545166016,
+    "samples": [
+      "carlah",
+      "ambrilli",
+      "kimri",
+      "reviyah",
+      "cassne",
+      "mahuen",
+      "dellahtinaqhix",
+      "ramara",
+      "chaiir",
+      "kaleigh",
+      "ham",
+      "jorn",
+      "quint",
+      "sulin",
+      "alian",
+      "quistero",
+      "dearixi",
+      "fine",
+      "pirran",
+      "edaedo"
+    ]
+  }
+}
