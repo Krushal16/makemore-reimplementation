@@ -46,7 +46,7 @@ def load_words():
     if not path.exists():
         print("Downloading names.txt ...")
         urllib.request.urlretrieve(DATA_URL, path)
-    return path.read_text().splitlines()
+    return path.read_text(encoding="utf-8").splitlines()
 
 
 def build_vocab(words):
@@ -121,14 +121,14 @@ def save_weights(name, tensors, config):
     torch.save({k: v.detach().cpu().clone() for k, v in tensors.items()}, pt_path)
     shapes = {k: list(v.shape) for k, v in tensors.items()}
     n_params = int(sum(v.nelement() for v in tensors.values()))
-    json_path.write_text(json.dumps({**config, "tensor_shapes": shapes, "num_values": n_params}, indent=2))
+    json_path.write_text(json.dumps({**config, "tensor_shapes": shapes, "num_values": n_params}, indent=2), encoding="utf-8")
     print(f"saved {pt_path.name} and {json_path.name} ({n_params:,} numbers)")
     return pt_path, json_path
 
 
 def load_weights(name):
     tensors = torch.load(WEIGHTS_DIR / f"{name}.pt", weights_only=True)
-    config = json.loads((WEIGHTS_DIR / f"{name}.json").read_text())
+    config = json.loads((WEIGHTS_DIR / f"{name}.json").read_text(encoding="utf-8"))
     return tensors, config
 
 
@@ -150,9 +150,9 @@ def record_result(model_name, metrics):
     """
     RESULTS_DIR.mkdir(exist_ok=True)
     path = RESULTS_DIR / "metrics.json"
-    all_results = json.loads(path.read_text()) if path.exists() else {}
+    all_results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     all_results[model_name] = metrics
-    path.write_text(json.dumps(all_results, indent=2))
+    path.write_text(json.dumps(all_results, indent=2), encoding="utf-8")
     _write_summary(all_results)
 
 
@@ -179,7 +179,7 @@ def _write_summary(all_results):
             lines.append("")
             lines.append(", ".join(m["samples"]))
             lines.append("")
-    (RESULTS_DIR / "summary.md").write_text("\n".join(lines))
+    (RESULTS_DIR / "summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
