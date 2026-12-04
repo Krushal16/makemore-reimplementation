@@ -8,14 +8,14 @@ Written automatically by the notebooks. Lower loss is better.
 | Bigram (neural net) | 729 | 2.4653 | 2.4634 | 2.4694 |
 | MLP (Part 2) | 11,897 | 2.2295 | 2.2527 | 2.2526 |
 
-## Samples – Bigram (counting)
+## Samples â€“ Bigram (counting)
 
 careah, ami, hlelikimri, reety, skandene, rahnen, deliyrc, kaqui, nelenia, chaiivin, le, g, d, br, jori
 
-## Samples – Bigram (neural net)
+## Samples â€“ Bigram (neural net)
 
 careah, ami, hlelikimri, reety, salassae, rahnen, deliyrc, kaqui, nelenia, chaiivin, le, gph, bm, jori, qusan
 
-## Samples – MLP (Part 2)
+## Samples â€“ MLP (Part 2)
 
 carlah, ambrilli, kimri, reviyah, cassne, mahuen, dellahtinaqhix, ramara, chaiir, kaleigh, ham, jorn, quint, sulin, alian, quistero, dearixi, fine, pirran, edaedo
