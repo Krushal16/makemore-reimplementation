@@ -72,5 +72,76 @@
       "pirran",
       "edaedo"
     ]
+  },
+  "MLP + Kaiming + BatchNorm (Part 3)": {
+    "params": 12097,
+    "train_loss": 2.130216360092163,
+    "dev_loss": 2.1505091190338135,
+    "test_loss": 2.1491799354553223,
+    "samples": [
+      "carlah",
+      "amille",
+      "khi",
+      "mrix",
+      "taty",
+      "salaysie",
+      "mahnen",
+      "delynn",
+      "jarqui",
+      "nellara",
+      "chaiiv",
+      "kaleigh",
+      "ham",
+      "join",
+      "quinn",
+      "sulin",
+      "alianni",
+      "watelogiearyxi",
+      "jaxellinsley",
+      "dae"
+    ]
+  },
+  "MLP + Kaiming, no BatchNorm (Part 3 ablation)": {
+    "params": 11897,
+    "train_loss": 2.0961101055145264,
+    "dev_loss": 2.1350576877593994
+  },
+  "Bonus: BatchNorm MLP, context 3": {
+    "params": 12097,
+    "train_loss": 2.130216360092163,
+    "dev_loss": 2.1505091190338135
+  },
+  "Bonus: BatchNorm MLP, context 5": {
+    "params": 16097,
+    "train_loss": 2.066132068634033,
+    "dev_loss": 2.099437713623047
+  },
+  "Bonus: BatchNorm MLP, context 8": {
+    "params": 22097,
+    "train_loss": 2.0438425540924072,
+    "dev_loss": 2.091120958328247,
+    "test_loss": 2.088982343673706,
+    "samples": [
+      "carmah",
+      "amille",
+      "khiimri",
+      "rehty",
+      "salaya",
+      "ejazhien",
+      "deniya",
+      "jareei",
+      "nellara",
+      "chaiir",
+      "kaleigh",
+      "hamondi",
+      "dessan",
+      "sulin",
+      "aliven",
+      "corter",
+      "giearyn",
+      "kakaen",
+      "dusan",
+      "edde"
+    ]
   }
 }
