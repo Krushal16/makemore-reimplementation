@@ -4,12 +4,15 @@ Group project for **Neural Networks and Deep Learning** at Lambton College.
 We re-implement the first three videos of Andrej Karpathy's *makemore* series in PyTorch, track every experiment
 with **MLflow**, save the trained **weights and biases**, and generate new name-like words.
 
-| Name | Student ID |
-|---|---|
-| Krushal Sardhara | C0966419 |
-| Arti Makwana | C0959575 |
-| Diksha Sharma | C0965344 |
-| Narinder Kaur | C0965335 |
+| Name | Student ID | Main part |
+|---|---|---|
+| Krushal Sardhara | C0966419 | Repository setup, shared code, Part 1 (bigram) |
+| Arti Makwana | C0959575 | Part 2 (MLP, learning-rate search, sweep) |
+| Diksha Sharma | C0965344 | Part 3 (initialisation, BatchNorm, diagnostics) |
+| Narinder Kaur | C0965335 | Bonus (longer context), final training runs, MLflow results |
+
+**Best model:** BatchNorm MLP with 8 characters of context – dev loss **2.091**, test loss **2.089**
+(the bigram baseline is 2.453).
 
 ## What is in the repository
 
@@ -25,6 +28,7 @@ makemore-reimplementation/
 ├── notebooks/              # one notebook per video + the bonus experiment (run in order 01 -> 04)
 ├── src/makemore_utils.py   # shared helpers: data, split, MLflow setup, saving weights, results, sampling
 ├── generate.py             # demo script: generate names from any saved model
+├── mlflow_ui.py            # opens the MLflow dashboard on any computer
 ├── data/                   # names.txt (downloaded automatically on the first run)
 ├── weights/                # trained weights and biases (.pt) + model card (.json) for every model
 ├── results/                # loss curves and plots (.png), metrics.json, summary.md
@@ -72,11 +76,15 @@ train/dev/test loss, plots, generated samples and the saved weights.
 | `part3-mlp-batchnorm`, `part3-mlp-kaiming-no-batchnorm`, `part3-deep-net-diagnostics-*` | 03 |
 | `bonus-context-3`, `bonus-context-5`, `bonus-context-8` | 04 |
 
-Open the dashboard from the repository root:
+The repository contains the 14 runs of our final training (`mlflow.db` + `mlruns/`). Open the dashboard from
+the repository root:
 
 ```bash
-mlflow ui --backend-store-uri sqlite:///mlflow.db
+python mlflow_ui.py
 ```
+
+`mlflow_ui.py` first points the saved artifact paths at your copy of the repository (the database was created on
+another laptop), then starts the MLflow UI.
 
 Then go to http://127.0.0.1:5000, open the experiment **makemore-reimplementation**, select runs and click
 **Compare** to see their parameters and loss curves side by side.
@@ -116,14 +124,31 @@ python generate.py --seed 42                       # the same names every time
 
 ## Results
 
-`results/summary.md` is written automatically by the notebooks and holds the final train / dev / test loss and
-sample names of every model. Reference numbers from the videos (200,000 steps):
+Our final run (50,000 training steps per model; Karpathy's videos use 200,000). Lower is better; random guessing
+over 27 characters gives 3.296. Full table and samples: `results/summary.md`.
 
-| Model | Dev loss in the video |
-|---|---|
-| Bigram | ≈ 2.45 |
-| MLP (Part 2) | ≈ 2.17 |
-| MLP + Kaiming init + BatchNorm (Part 3) | ≈ 2.11 |
+| Model | Parameters | Train loss | Dev loss | Test loss | Video (dev) |
+|---|---|---|---|---|---|
+| Bigram (counting) | 729 | 2.4548 | 2.4533 | 2.4584 | ≈ 2.45 |
+| Bigram (neural net) | 729 | 2.4653 | 2.4634 | 2.4694 | ≈ 2.45 |
+| MLP (Part 2) | 11,897 | 2.2295 | 2.2527 | 2.2526 | ≈ 2.17 |
+| MLP + Kaiming init, no BatchNorm | 11,897 | 2.0961 | 2.1351 | – | ≈ 2.10 |
+| MLP + Kaiming init + BatchNorm (Part 3) | 12,097 | 2.1302 | 2.1505 | 2.1492 | ≈ 2.11 |
+| Bonus: BatchNorm MLP, context 5 | 16,097 | 2.0661 | 2.0994 | – | – |
+| **Bonus: BatchNorm MLP, context 8** | 22,097 | 2.0438 | **2.0911** | **2.0890** | – |
+
+**What we found**
+
+- **Context and embeddings matter most:** bigram → MLP lowers the dev loss from 2.453 to 2.253.
+- **Initialisation alone gives a big gain:** fixing the initial loss and tanh saturation lowers it to 2.135, with the
+  same number of parameters.
+- **BatchNorm did not help this shallow network** (2.151 vs 2.135). Its benefit shows in deep networks: in our 6-layer
+  diagnostics, every tanh layer keeps std ≈ 0.64 with only 2–3 % saturation.
+- **Longer context helps:** 3 → 5 → 8 characters gives 2.151 → 2.099 → 2.091. Most of the gain comes from 3 → 5, and
+  the train–dev gap grows from 0.020 to 0.047, so more context starts to overfit a little.
+- Train, dev and test losses are always close, so none of the models memorise the training names.
+
+Sample names from the best model: *carmah, amille, deniya, nellara, kaleigh, hamondi, dessan, aliven*.
 
 ## How we work on GitHub
 
