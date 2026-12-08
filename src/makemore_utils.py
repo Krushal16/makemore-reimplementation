@@ -94,12 +94,47 @@ def setup_mlflow(experiment_name=EXPERIMENT_NAME):
     """
     import mlflow
 
+    _relocate_mlflow_store()
     mlflow.set_tracking_uri(f"sqlite:///{MLFLOW_DB.as_posix()}")
     if mlflow.get_experiment_by_name(experiment_name) is None:
         MLRUNS_DIR.mkdir(exist_ok=True)
         mlflow.create_experiment(experiment_name, artifact_location=MLRUNS_DIR.as_uri())
     mlflow.set_experiment(experiment_name)
     return mlflow
+
+
+def _relocate_mlflow_store():
+    """
+    mlflow.db stores the full path of the mlruns/ folder of the computer that created it
+    (e.g. C:/Users/narin/.../mlruns). After cloning the repo on another computer that path
+    does not exist, and logging an artifact fails with "Access is denied". This rewrites the
+    stored paths so they point at THIS computer's mlruns/ folder. It changes nothing when the
+    paths are already correct.
+    """
+    import sqlite3
+
+    if not MLFLOW_DB.exists():
+        return
+    new_root = MLRUNS_DIR.as_uri()
+    con = sqlite3.connect(MLFLOW_DB)
+    try:
+        tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if not {"experiments", "runs"} <= tables:
+            return
+        for exp_id, loc in con.execute("SELECT experiment_id, artifact_location FROM experiments").fetchall():
+            if not loc or not loc.startswith("file:") or loc.startswith(new_root):
+                continue
+            i = loc.find("/mlruns")
+            if i == -1:
+                continue
+            old_root = loc[: i + len("/mlruns")]
+            con.execute("UPDATE experiments SET artifact_location = replace(artifact_location, ?, ?) "
+                        "WHERE experiment_id = ?", (old_root, new_root, exp_id))
+            con.execute("UPDATE runs SET artifact_uri = replace(artifact_uri, ?, ?) "
+                        "WHERE experiment_id = ?", (old_root, new_root, exp_id))
+        con.commit()
+    finally:
+        con.close()
 
 
 # ---------------------------------------------------------------------------
