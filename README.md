@@ -14,6 +14,13 @@ with **MLflow**, save the trained **weights and biases**, and generate new name-
 **Best model:** BatchNorm MLP with 8 characters of context – dev loss **2.091**, test loss **2.089**
 (the bigram baseline is 2.453).
 
+## Report and presentation
+
+| File | What it is |
+|---|---|
+| [`docs/makemore_Project_Report.pdf`](docs/makemore_Project_Report.pdf) | 3-page project report: implementation, results, insights, challenges, group contributions |
+| [`docs/makemore_Final_Presentation.pptx`](docs/makemore_Final_Presentation.pptx) | 10-minute final presentation with the live demo |
+
 ## What is in the repository
 
 | Notebook | Video | What it builds |
@@ -29,6 +36,7 @@ makemore-reimplementation/
 ├── src/makemore_utils.py   # shared helpers: data, split, MLflow setup, saving weights, results, sampling
 ├── generate.py             # demo script: generate names from any saved model
 ├── mlflow_ui.py            # opens the MLflow dashboard on any computer
+├── docs/                   # project report (PDF) and final presentation (PPTX)
 ├── data/                   # names.txt (downloaded automatically on the first run)
 ├── weights/                # trained weights and biases (.pt) + model card (.json) for every model
 ├── results/                # loss curves and plots (.png), metrics.json, summary.md
